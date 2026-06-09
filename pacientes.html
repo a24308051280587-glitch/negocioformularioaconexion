@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CLINICA EL TURRIS - PACIENTES</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background-color: #F5F5F5; }
+        header { background-color: #FFFACD; color: black; text-align: center; padding: 20px; border-bottom: 2px solid #F0E68C; }
+        header h1 { margin: 5px 0; font-size: 28px; }
+        .container { display: flex; width: 100%; min-height: 100vh; }
+        nav { flex: 20%; background-color: #F0E68C; padding: 20px; border-right: 1px solid #dcd373; }
+        nav h3 { margin-top: 0; font-size: 18px; border-bottom: 1px solid black; padding-bottom: 5px; }
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav ul li { margin-bottom: 15px; }
+        nav a { display: block; color: black; font-weight: bold; text-decoration: none; padding: 8px 5px; border-radius: 4px; }
+        nav a:hover { background-color: #FFFACD; text-decoration: underline; }
+        main { flex: 80%; padding: 25px; background-color: #F5F5F5; }
+        main h2 { margin-top: 0; color: #333; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 2px solid #F0E68C; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .form-container h3 { margin-top: 0; color: #333; border-bottom: 1px solid #F0E68C; padding-bottom: 5px; }
+        .form-group { margin-bottom: 12px; display: inline-block; width: 24%; padding: 0 5px; vertical-align: top; }
+        .form-group-full { margin-bottom: 12px; display: inline-block; width: 100%; padding: 0 5px; vertical-align: top; }
+        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+        .btn-submit { background-color: #F0E68C; color: black; border: 1px solid #dcd373; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .btn-submit:hover { background-color: #e6dc7e; }
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; background-color: white; font-size: 13px; min-width: 1400px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #F0E68C; color: black; font-weight: bold; }
+        tr:nth-child(even) { background-color: #F9F9F9; }
+        tr:hover { background-color: #FFFACD; }
+        .btn-eliminar { background-color: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-eliminar:hover { background-color: #c0392b; }
+        .btn-editar { background-color: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-editar:hover { background-color: #d35400; }
+        .btn-guardar { background-color: #2cc373; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-guardar:hover { background-color: #27ae60; }
+        .input-edicion { width: 100%; padding: 4px; font-size: 12px; margin: 0; }
+        footer { background-color: #FFFACD; text-align: center; padding: 15px; font-size: 13px; border-top: 2px solid #F0E68C; clear: both; margin-top: 20px; }
+        footer p { margin: 4px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CLINICA EL TURRIS</h1>
+    </header>
+    <div class="container">
+        <nav>
+            <h3>MENU</h3>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="pacientes.html" style="background-color: #FFFACD; text-decoration: underline;">PACIENTES</a></li>
+                <li><a href="medicos.html">MEDICOS</a></li>
+                <li><a href="citas.html">CITAS</a></li>
+                <li><a href="historiales.html">HISTORIALES</a></li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Control de Pacientes</h2>
+            <p>Seccion para el registro y visualizacion de pacientes de la clinica:</p>
+            <div class="form-container">
+                <h3>Alta de Nuevo Paciente</h3>
+                <form id="formPacientes" onsubmit="agregarPaciente(event)">
+                    <div class="form-group"><label>ID / No.:</label><input type="text" id="id_paciente" required></div>
+                    <div class="form-group"><label>Apellidos:</label><input type="text" id="apellidos" required></div>
+                    <div class="form-group"><label>Nombre:</label><input type="text" id="nombre" required></div>
+                    <div class="form-group"><label>Edad:</label><input type="text" id="edad" required></div>
+                    <div class="form-group"><label>Genero:</label><input type="text" id="genero" required></div>
+                    <div class="form-group"><label>Tipo Sangre:</label><input type="text" id="grupo_sanguineo" required></div>
+                    <div class="form-group"><label>Padecimiento / Antecedentes:</label><input type="text" id="padecimiento" required></div>
+                    <div class="form-group"><label>RFC / CURP:</label><input type="text" id="RFC" required></div>
+                    <div class="form-group"><label>Asegurado (si/no):</label><input type="text" id="seguro_medico" required></div>
+                    <div class="form-group"><label>Telefono:</label><input type="text" id="telefono" required></div>
+                    <div class="form-group"><label>Email:</label><input type="text" id="correo" required></div>
+                    <div class="form-group-full"><label>Direccion:</label><input type="text" id="domicilio" required></div>
+                    <button type="submit" class="btn-submit">Registrar Paciente</button>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>id_paciente</th>
+                            <th>apellidos</th>
+                            <th>nombre</th>
+                            <th>edad</th>
+                            <th>genero</th>
+                            <th>grupo_sanguineo</th>
+                            <th>padecimiento</th>
+                            <th>RFC</th>
+                            <th>seguro_medico</th>
+                            <th>telefono</th>
+                            <th>correo</th>
+                            <th>domicilio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nuevosPacientesTabla"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p>NOMBRE: LOZANO LINARES MARCO ANTONIO | NO. CONTROL: 0587</p>
+        <p>SEMESTRE: 4TO SEMESTRE | GRUPO: 4*I | ESPECIALIDAD: PROGRAMACION</p>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", cargarPacientes);
+        let listaPacientesGlobal = [];
+
+        function oV(obj, campo) {
+            return obj[campo] !== undefined ? obj[campo] : '';
+        }
+
+        async function cargarPacientes() {
+            try {
+                const respuesta = await fetch('/pacientes');
+                const pacientes = await respuesta.json();
+                listaPacientesGlobal = pacientes;
+                const tabla = document.getElementById("nuevosPacientesTabla");
+                tabla.innerHTML = "";
+
+                if(pacientes.length === 0) {
+                    tabla.innerHTML = `<tr><td colspan="13" style="text-align:center;">No hay pacientes registrados en MongoDB.</td></tr>`;
+                    return;
+                }
+
+                pacientes.forEach(p => {
+                    const fila = document.createElement("tr");
+                    fila.id = `fila-${p._id}`;
+                    fila.innerHTML = `
+                        <td>${oV(p, 'id_paciente')}</td>
+                        <td>${oV(p, 'apellidos')}</td>
+                        <td>${oV(p, 'nombre')}</td>
+                        <td>${oV(p, 'edad')}</td>
+                        <td>${oV(p, 'genero')}</td>
+                        <td>${oV(p, 'grupo_sanguineo')}</td>
+                        <td>${oV(p, 'padecimiento')}</td>
+                        <td>${oV(p, 'RFC')}</td>
+                        <td>${oV(p, 'seguro_medico')}</td>
+                        <td>${oV(p, 'telefono')}</td>
+                        <td>${oV(p, 'correo')}</td>
+                        <td>${oV(p, 'domicilio')}</td>
+                        <td>
+                            <button class="btn-editar" onclick="activarEdicion('${p._id}')">Editar</button>
+                            <button class="btn-eliminar" onclick="eliminarPaciente('${p._id}')">Eliminar</button>
+                        </td>
+                    `;
+                    tabla.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar pacientes:", error);
+            }
+        }
+
+        async function agregarPaciente(event){
+            event.preventDefault();
+            const datosPaciente = {
+                id_paciente: document.getElementById("id_paciente").value,
+                apellidos: document.getElementById("apellidos").value,
+                nombre: document.getElementById("nombre").value,
+                edad: document.getElementById("edad").value,
+                genero: document.getElementById("genero").value,
+                grupo_sanguineo: document.getElementById("grupo_sanguineo").value,
+                padecimiento: document.getElementById("padecimiento").value,
+                RFC: document.getElementById("RFC").value,
+                seguro_medico: document.getElementById("seguro_medico").value,
+                telefono: document.getElementById("telefono").value,
+                correo: document.getElementById("correo").value,
+                domicilio: document.getElementById("domicilio").value
+            };
+
+            try {
+                const respuesta = await fetch('/pacientes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosPaciente)
+                });
+                const resultado = await respuesta.json();
+                if (respuesta.ok){
+                    alert("¡Excelente!, paciente registrado correctamente");
+                    document.getElementById("formPacientes").reset();
+                    cargarPacientes();
+                } else {
+                    alert("Error al guardar: " + resultado.error);
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("No se pudo conectar con el servidor.");
+            }
+        }
+
+        function activarEdicion(id) {
+            const p = listaPacientesGlobal.find(pac => pac._id === id);
+            const fila = document.getElementById(`fila-${id}`);
+            if (!p) return;
+            fila.innerHTML = `
+                <td><input type="text" class="input-edicion" id="edit-id-${id}" value="${oV(p, 'id_paciente')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-apellidos-${id}" value="${oV(p, 'apellidos')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-nombre-${id}" value="${oV(p, 'nombre')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-edad-${id}" value="${oV(p, 'edad')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-genero-${id}" value="${oV(p, 'genero')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-sangre-${id}" value="${oV(p, 'grupo_sanguineo')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-padecimiento-${id}" value="${oV(p, 'padecimiento')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-rfc-${id}" value="${oV(p, 'RFC')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-seguro-${id}" value="${oV(p, 'seguro_medico')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-telefono-${id}" value="${oV(p, 'telefono')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-correo-${id}" value="${oV(p, 'correo')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-domicilio-${id}" value="${oV(p, 'domicilio')}"></td>
+                <td>
+                    <button class="btn-guardar" onclick="guardarCambiosPaciente('${id}')">Guardar</button>
+                    <button class="btn-eliminar" onclick="cargarPacientes()">Cancelar</button>
+                </td>
+            `;
+        }
+
+        async function guardarCambiosPaciente(id) {
+            const datosActualizados = {
+                id_paciente: document.getElementById(`edit-id-${id}`).value,
+                apellidos: document.getElementById(`edit-apellidos-${id}`).value,
+                nombre: document.getElementById(`edit-nombre-${id}`).value,
+                edad: document.getElementById(`edit-edad-${id}`).value,
+                genero: document.getElementById(`edit-genero-${id}`).value,
+                grupo_sanguineo: document.getElementById(`edit-sangre-${id}`).value,
+                padecimiento: document.getElementById(`edit-padecimiento-${id}`).value,
+                RFC: document.getElementById(`edit-rfc-${id}`).value,
+                seguro_medico: document.getElementById(`edit-seguro-${id}`).value,
+                telefono: document.getElementById(`edit-telefono-${id}`).value,
+                correo: document.getElementById(`edit-correo-${id}`).value,
+                domicilio: document.getElementById(`edit-domicilio-${id}`).value
+            };
+            try {
+                const respuesta = await fetch(`/pacientes/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosActualizados)
+                });
+                if (respuesta.ok) {
+                    alert("Paciente actualizado correctamente");
+                    cargarPacientes();
+                } else {
+                    alert("Error al actualizar el paciente");
+                }
+            } catch (error) {
+                console.error("Error al actualizar:", error);
+            }
+        }
+
+        async function eliminarPaciente(id) {
+            if (confirm("¿Está seguro de eliminar este paciente?")) {
+                try {
+                    const respuesta = await fetch(`/pacientes/${id}`, { method: 'DELETE' });
+                    if (respuesta.ok) {
+                        alert("Paciente eliminado correctamente");
+                        cargarPacientes();
+                    }
+                } catch (error) {
+                    console.error("Error al eliminar:", error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CLINICA EL TURRIS - CITAS</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background-color: #F5F5F5; }
+        header { background-color: #FFFACD; color: black; text-align: center; padding: 20px; border-bottom: 2px solid #F0E68C; }
+        header h1 { margin: 5px 0; font-size: 28px; }
+        .container { display: flex; width: 100%; min-height: 100vh; }
+        nav { flex: 20%; background-color: #F0E68C; padding: 20px; border-right: 1px solid #dcd373; }
+        nav h3 { margin-top: 0; font-size: 18px; border-bottom: 1px solid black; padding-bottom: 5px; }
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav ul li { margin-bottom: 15px; }
+        nav a { display: block; color: black; font-weight: bold; text-decoration: none; padding: 8px 5px; border-radius: 4px; }
+        nav a:hover { background-color: #FFFACD; text-decoration: underline; }
+        main { flex: 80%; padding: 25px; background-color: #F5F5F5; }
+        main h2 { margin-top: 0; color: #333; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 2px solid #F0E68C; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .form-container h3 { margin-top: 0; color: #333; border-bottom: 1px solid #F0E68C; padding-bottom: 5px; }
+        .form-group { margin-bottom: 12px; display: inline-block; width: 24%; padding: 0 5px; vertical-align: top; }
+        .form-group-full { margin-bottom: 12px; display: inline-block; width: 48%; padding: 0 5px; vertical-align: top; }
+        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+        .btn-submit { background-color: #F0E68C; color: black; border: 1px solid #dcd373; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .btn-submit:hover { background-color: #e6dc7e; }
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; background-color: white; font-size: 13px; min-width: 1400px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #F0E68C; color: black; font-weight: bold; }
+        tr:nth-child(even) { background-color: #F9F9F9; }
+        tr:hover { background-color: #FFFACD; }
+        .btn-eliminar { background-color: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-eliminar:hover { background-color: #c0392b; }
+        .btn-editar { background-color: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-editar:hover { background-color: #d35400; }
+        .btn-guardar { background-color: #2cc373; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-guardar:hover { background-color: #27ae60; }
+        .input-edicion { width: 100%; padding: 4px; font-size: 12px; margin: 0; }
+        footer { background-color: #FFFACD; text-align: center; padding: 15px; font-size: 13px; border-top: 2px solid #F0E68C; clear: both; margin-top: 20px; }
+        footer p { margin: 4px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CLINICA EL TURRIS</h1>
+    </header>
+    <div class="container">
+        <nav>
+            <h3>MENU</h3>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="pacientes.html">PACIENTES</a></li>
+                <li><a href="medicos.html">MEDICOS</a></li>
+                <li><a href="citas.html" style="background-color: #FFFACD; text-decoration: underline;">CITAS</a></li>
+                <li><a href="historiales.html">HISTORIALES</a></li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Control de Citas</h2>
+            <p>Seccion para la asignacion y consulta de citas medicas programadas:</p>
+            <div class="form-container">
+                <h3>Agendar Nueva Cita</h3>
+                <form id="formCitas" onsubmit="agregarCita(event)">
+                    <div class="form-group"><label>Nombre Paciente:</label><input type="text" id="c_paciente" required></div>
+                    <div class="form-group"><label>Nombre Medico:</label><input type="text" id="c_medico" required></div>
+                    <div class="form-group"><label>Fecha:</label><input type="text" id="c_fecha" required placeholder="DD/MM/AA"></div>
+                    <div class="form-group"><label>Hora:</label><input type="text" id="c_hora" required placeholder="Ej. 9:20 am"></div>
+                    <div class="form-group"><label>Motivo:</label><input type="text" id="c_motivo" required></div>
+                    <div class="form-group"><label>Diagnostico:</label><input type="text" id="c_diagnostico" required></div>
+                    <div class="form-group"><label>Medicamento:</label><input type="text" id="c_medicamento" required></div>
+                    <div class="form-group"><label>Signos Vitales:</label><input type="text" id="c_signos" required placeholder="presion-120/80-peso-70 kg"></div>
+                    <div class="form-group-full"><label>Recomendaciones:</label><input type="text" id="c_recomendaciones" required></div>
+                    <button type="submit" class="btn-submit">Registrar Cita</button>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table id="tablaCitas">
+                    <thead>
+                        <tr>
+                            <th>nombre_paciente</th>
+                            <th>nombre_medico</th>
+                            <th>fecha</th>
+                            <th>hora</th>
+                            <th>motivo</th>
+                            <th>diagnostico</th>
+                            <th>medicamento</th>
+                            <th>signos_vitales</th>
+                            <th>recomendaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nuevasCitasTabla"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p>NOMBRE: LOZANO LINARES MARCO ANTONIO | NO. CONTROL: 0587</p>
+        <p>SEMESTRE: 4TO SEMESTRE | GRUPO: 4*I | ESPECIALIDAD: PROGRAMACION</p>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", cargarCitas);
+        let listaCitasGlobal = [];
+
+        // Función inteligente para leer propiedades nuevas (sin c_) o viejas (con c_)
+        function oV(obj, campoNuevo, campoViejo) {
+            if (obj[campoNuevo] !== undefined) return obj[campoNuevo];
+            if (campoViejo && obj[campoViejo] !== undefined) return obj[campoViejo];
+            return '';
+        }
+
+        async function cargarCitas() {
+            try {
+                const respuesta = await fetch('/citas');
+                const citas = await respuesta.json();
+                listaCitasGlobal = citas; 
+                const tablaNuevos = document.getElementById("nuevasCitasTabla");
+                tablaNuevos.innerHTML = ""; 
+
+                if(citas.length === 0) {
+                    tablaNuevos.innerHTML = `<tr><td colspan="10" style="text-align:center;">No hay citas registradas en MongoDB.</td></tr>`;
+                    return;
+                }
+
+                citas.forEach(cita => {
+                    const fila = document.createElement("tr");
+                    fila.id = `fila-${cita._id}`;
+                    fila.innerHTML = `
+                        <td>${oV(cita, 'nombre_paciente', 'c_paciente')}</td>
+                        <td>${oV(cita, 'nombre_medico', 'c_medico')}</td>
+                        <td>${oV(cita, 'fecha', 'c_fecha')}</td>
+                        <td>${oV(cita, 'hora', 'c_hora')}</td>
+                        <td>${oV(cita, 'motivo', 'c_motivo')}</td>
+                        <td>${oV(cita, 'diagnostico', 'c_diagnostico')}</td>
+                        <td>${oV(cita, 'medicamento', 'c_medicamento')}</td>
+                        <td>${oV(cita, 'signos_vitales', 'c_signos')}</td>
+                        <td>${oV(cita, 'recomendaciones', 'c_recomendaciones')}</td>
+                        <td>
+                            <button class="btn-editar" onclick="activarEdicion('${cita._id}')">Editar</button>
+                            <button class="btn-eliminar" onclick="eliminarCita('${cita._id}')">Eliminar</button>
+                        </td>
+                    `;
+                    tablaNuevos.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar citas:", error);
+            }
+        }
+
+        async function agregarCita(event){
+            event.preventDefault();
+            const datosCita = {
+                nombre_paciente: document.getElementById("c_paciente").value,
+                nombre_medico: document.getElementById("c_medico").value,
+                fecha: document.getElementById("c_fecha").value,
+                hora: document.getElementById("c_hora").value,
+                motivo: document.getElementById("c_motivo").value,
+                diagnostico: document.getElementById("c_diagnostico").value,
+                medicamento: document.getElementById("c_medicamento").value,
+                signos_vitales: document.getElementById("c_signos").value,
+                recomendaciones: document.getElementById("c_recomendaciones").value
+            };
+            try {
+                const respuesta = await fetch('/citas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosCita)
+                });
+                const resultado = await respuesta.json();
+                if (respuesta.ok){
+                    alert("¡Excelente!, cita agendada correctamente");
+                    document.getElementById("formCitas").reset(); 
+                    cargarCitas();
+                } else {
+                    alert("Error al guardar en el servidor: " + resultado.error);
+                }
+            } catch (error) {
+                console.error("Error en la peticion:", error);
+                alert("No se pudo conectar con el servidor backend.");
+            }
+        }
+
+        function activarEdicion(id) {
+            const cita = listaCitasGlobal.find(c => c._id === id);
+            const fila = document.getElementById(`fila-${id}`);
+            if (!cita) return;
+            fila.innerHTML = `
+                <td><input type="text" class="input-edicion" id="edit-paciente-${id}" value="${oV(cita, 'nombre_paciente', 'c_paciente')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-medico-${id}" value="${oV(cita, 'nombre_medico', 'c_medico')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-fecha-${id}" value="${oV(cita, 'fecha', 'c_fecha')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-hora-${id}" value="${oV(cita, 'hora', 'c_hora')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-motivo-${id}" value="${oV(cita, 'motivo', 'c_motivo')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-diagnostico-${id}" value="${oV(cita, 'diagnostico', 'c_diagnostico')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-medicamento-${id}" value="${oV(cita, 'medicamento', 'c_medicamento')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-signos-${id}" value="${oV(cita, 'signos_vitales', 'c_signos')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-recomendaciones-${id}" value="${oV(cita, 'recomendaciones', 'c_recomendaciones')}"></td>
+                <td>
+                    <button class="btn-guardar" onclick="guardarCambiosCita('${id}')">Guardar</button>
+                    <button class="btn-eliminar" onclick="cargarCitas()">Cancelar</button>
+                </td>
+            `;
+        }
+
+        async function guardarCambiosCita(id) {
+            const datosActualizados = {
+                nombre_paciente: document.getElementById(`edit-paciente-${id}`).value,
+                nombre_medico: document.getElementById(`edit-medico-${id}`).value,
+                fecha: document.getElementById(`edit-fecha-${id}`).value,
+                hora: document.getElementById(`edit-hora-${id}`).value,
+                motivo: document.getElementById(`edit-motivo-${id}`).value,
+                diagnostico: document.getElementById(`edit-diagnostico-${id}`).value,
+                medicamento: document.getElementById(`edit-medicamento-${id}`).value,
+                signos_vitales: document.getElementById(`edit-signos-${id}`).value,
+                recomendaciones: document.getElementById(`edit-recomendaciones-${id}`).value
+            };
+            try {
+                const respuesta = await fetch(`/citas/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosActualizados)
+                });
+                if (respuesta.ok) {
+                    alert("Cita actualizada correctamente");
+                    cargarCitas(); 
+                } else {
+                    alert("Error al actualizar la cita");
+                }
+            } catch (error) {
+                console.error("Error al actualizar la cita:", error);
+            }
+        }
+
+        async function eliminarCita(id) {
+            if (confirm("¿Está seguro de que desea eliminar esta cita definitivamente?")) {
+                try {
+                    const respuesta = await fetch(`/citas/${id}`, { method: 'DELETE' });
+                    if (respuesta.ok) {
+                        alert("Cita eliminada correctamente");
+                        cargarCitas(); 
+                    }
+                } catch (error) {
+                    console.error("Error al eliminar cita:", error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

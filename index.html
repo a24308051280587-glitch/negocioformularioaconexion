@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CLINICA EL TURRIS - INICIO</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background-color: #F5F5F5; }
+        header { background-color: #FFFACD; color: black; text-align: center; padding: 20px; border-bottom: 2px solid #F0E68C; }
+        header h1 { margin: 5px 0; font-size: 28px; }
+        .logo-clinica { margin-bottom: 10px; border-radius: 8px; }
+        .container { display: flex; width: 100%; min-height: 100vh; }
+        nav { flex: 20%; background-color: #F0E68C; padding: 20px; border-right: 1px solid #dcd373; }
+        nav h3 { margin-top: 0; font-size: 18px; border-bottom: 1px solid black; padding-bottom: 5px; }
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav ul li { margin-bottom: 15px; }
+        nav a { display: block; color: black; font-weight: bold; text-decoration: none; padding: 8px 5px; border-radius: 4px; }
+        nav a:hover { background-color: #FFFACD; text-decoration: underline; }
+        main { flex: 80%; padding: 25px; background-color: #F5F5F5; }
+        main h2 { margin-top: 0; color: #333; }
+        .welcome-container { background: white; padding: 30px; border-radius: 8px; border: 2px solid #F0E68C; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; }
+        .welcome-container h3 { margin-top: 0; color: #333; }
+        .welcome-container p { font-size: 15px; line-height: 1.6; color: #555; max-width: 650px; margin: 0 auto; }
+        footer { background-color: #FFFACD; text-align: center; padding: 15px; font-size: 13px; border-top: 2px solid #F0E68C; clear: both; }
+        footer p { margin: 4px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="corazon.jpg" width="120" class="logo-clinica" alt="Logo Corazón">
+        <h1>CLINICA EL TURRIS</h1>
+    </header>
+    <div class="container">
+        <nav>
+            <h3>MENU</h3>
+            <ul>
+                <li><a href="index.html" style="background-color: #FFFACD; text-decoration: underline;">INICIO</a></li>
+                <li><a href="pacientes.html">PACIENTES</a></li>
+                <li><a href="medicos.html">MEDICOS</a></li>
+                <li><a href="citas.html">CITAS</a></li>
+                <li><a href="historiales.html">HISTORIALES</a></li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Panel de Inicio</h2>
+            <div class="welcome-container">
+                <h3>¡Bienvenido al Sistema de Control!</h3>
+                <p>Consultorio médico encargado de registrar y guardar de manera segura y eficiente los datos personales de la clínica, optimizando la consulta y administración de pacientes, médicos, asignación de citas e historiales clínicos enlazados a la base de datos de MongoDB.</p>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p>NOMBRE: LOZANO LINARES MARCO ANTONIO | NO. CONTROL: 0587</p>
+        <p>SEMESTRE: 4TO SEMESTRE | GRUPO: 4*I | ESPECIALIDAD: PROGRAMACION</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CLINICA EL TURRIS - MEDICOS</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background-color: #F5F5F5; }
+        header { background-color: #FFFACD; color: black; text-align: center; padding: 20px; border-bottom: 2px solid #F0E68C; }
+        header h1 { margin: 5px 0; font-size: 28px; }
+        .container { display: flex; width: 100%; min-height: 100vh; }
+        nav { flex: 20%; background-color: #F0E68C; padding: 20px; border-right: 1px solid #dcd373; }
+        nav h3 { margin-top: 0; font-size: 18px; border-bottom: 1px solid black; padding-bottom: 5px; }
+        nav ul { list-style: none; padding: 0; margin: 0; }
+        nav ul li { margin-bottom: 15px; }
+        nav a { display: block; color: black; font-weight: bold; text-decoration: none; padding: 8px 5px; border-radius: 4px; }
+        nav a:hover { background-color: #FFFACD; text-decoration: underline; }
+        main { flex: 80%; padding: 25px; background-color: #F5F5F5; }
+        main h2 { margin-top: 0; color: #333; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 2px solid #F0E68C; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .form-container h3 { margin-top: 0; color: #333; border-bottom: 1px solid #F0E68C; padding-bottom: 5px; }
+        .form-group { margin-bottom: 12px; display: inline-block; width: 24%; padding: 0 5px; vertical-align: top; }
+        .form-group-full { margin-bottom: 12px; display: inline-block; width: 48%; padding: 0 5px; vertical-align: top; }
+        label { display: block; font-weight: bold; font-size: 13px; margin-bottom: 4px; }
+        input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+        .btn-submit { background-color: #F0E68C; color: black; border: 1px solid #dcd373; padding: 12px; width: 100%; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .btn-submit:hover { background-color: #e6dc7e; }
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; background-color: white; font-size: 13px; min-width: 1300px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #F0E68C; color: black; font-weight: bold; }
+        tr:nth-child(even) { background-color: #F9F9F9; }
+        tr:hover { background-color: #FFFACD; }
+        .btn-eliminar { background-color: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-eliminar:hover { background-color: #c0392b; }
+        .btn-editar { background-color: #f39c12; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-editar:hover { background-color: #d35400; }
+        .btn-guardar { background-color: #2cc373; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-bottom: 3px; width: 100%; }
+        .btn-guardar:hover { background-color: #27ae60; }
+        .input-edicion { width: 100%; padding: 4px; font-size: 12px; margin: 0; }
+        footer { background-color: #FFFACD; text-align: center; padding: 15px; font-size: 13px; border-top: 2px solid #F0E68C; clear: both; margin-top: 20px; }
+        footer p { margin: 4px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CLINICA EL TURRIS</h1>
+    </header>
+    <div class="container">
+        <nav>
+            <h3>MENU</h3>
+            <ul>
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="pacientes.html">PACIENTES</a></li>
+                <li><a href="medicos.html" style="background-color: #FFFACD; text-decoration: underline;">MEDICOS</a></li>
+                <li><a href="citas.html">CITAS</a></li>
+                <li><a href="historiales.html">HISTORIALES</a></li>
+            </ul>
+        </nav>
+        <main>
+            <h2>Control de Medicos</h2>
+            <p>Seccion para el registro y visualizacion de medicos especialistas de la clinica:</p>
+            <div class="form-container">
+                <h3>Alta de Nuevo Medico</h3>
+                <form id="formMedicos" onsubmit="agregarMedico(event)">
+                    <div class="form-group"><label>ID Medico:</label><input type="text" id="m_id" required></div>
+                    <div class="form-group"><label>Nombre del Medico:</label><input type="text" id="m_nombre" required></div>
+                    <div class="form-group"><label>Especialidad:</label><input type="text" id="m_especialidad" required></div>
+                    <div class="form-group"><label>Num Colegiado:</label><input type="text" id="m_colegiado" required></div>
+                    <div class="form-group"><label>Turno:</label><input type="text" id="m_turno" required placeholder="matutino / vespertino"></div>
+                    <div class="form-group"><label>Nacimiento:</label><input type="text" id="m_nacimiento" required placeholder="DD/MM/AA"></div>
+                    <div class="form-group"><label>Horario:</label><input type="text" id="m_horario" required></div>
+                    <div class="form-group"><label>RFC:</label><input type="text" id="m_rfc" required></div>
+                    <div class="form-group-full"><label>Correo Electronico:</label><input type="email" id="m_correo" required></div>
+                    <div class="form-group-full"><label>Direccion:</label><input type="text" id="m_direccion" required></div>
+                    <button type="submit" class="btn-submit">Registrar Medico</button>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table id="tablaMedicos">
+                    <thead>
+                        <tr>
+                            <th>id_medico</th>
+                            <th>nombre_medico</th>
+                            <th>especialidad</th>
+                            <th>num_colegiado</th>
+                            <th>turno</th>
+                            <th>nacimiento</th>
+                            <th>horario</th>
+                            <th>correo</th>
+                            <th>RFC</th>
+                            <th>direccion</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="nuevosMedicosTabla"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <footer>
+        <p>NOMBRE: LOZANO LINARES MARCO ANTONIO | NO. CONTROL: 0587</p>
+        <p>SEMESTRE: 4TO SEMESTRE | GRUPO: 4*I | ESPECIALIDAD: PROGRAMACION</p>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", cargarMedicos);
+        let listaMedicosGlobal = [];
+
+        // Función auxiliar inteligente para leer el valor sin importar si viene con prefijo m_ o plano
+        function oV(m, c1, c2) {
+            if (m[c1] !== undefined) return m[c1];
+            if (c2 && m[c2] !== undefined) return m[c2];
+            return '';
+        }
+
+        async function cargarMedicos() {
+            try {
+                const respuesta = await fetch('/medicos');
+                const medicos = await respuesta.json();
+                listaMedicosGlobal = medicos; 
+                const tablaNuevos = document.getElementById("nuevosMedicosTabla");
+                tablaNuevos.innerHTML = ""; 
+
+                if(medicos.length === 0) {
+                    tablaNuevos.innerHTML = `<tr><td colspan="11" style="text-align:center;">No hay medicos registrados en MongoDB.</td></tr>`;
+                    return;
+                }
+
+                medicos.forEach(medico => {
+                    const fila = document.createElement("tr");
+                    fila.id = `fila-${medico._id}`;
+                    fila.innerHTML = `
+                        <td>${oV(medico, 'id_medico', 'm_id')}</td>
+                        <td>${oV(medico, 'nombre_medico', 'm_nombre')}</td>
+                        <td>${oV(medico, 'especialidad', 'm_especialidad')}</td>
+                        <td>${oV(medico, 'num_colegiado', 'm_colegiado')}</td>
+                        <td>${oV(medico, 'turno', 'm_turno')}</td>
+                        <td>${oV(medico, 'nacimiento', 'm_nacimiento')}</td>
+                        <td>${oV(medico, 'horario', 'm_horario')}</td>
+                        <td>${oV(medico, 'correo', 'm_correo')}</td>
+                        <td>${oV(medico, 'RFC', 'm_rfc')}</td>
+                        <td>${oV(medico, 'direccion', 'm_direccion')}</td>
+                        <td>
+                            <button class="btn-editar" onclick="activarEdicion('${medico._id}')">Editar</button>
+                            <button class="btn-eliminar" onclick="eliminarMedico('${medico._id}')">Eliminar</button>
+                        </td>
+                    `;
+                    tablaNuevos.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error al cargar medicos:", error);
+            }
+        }
+
+        async function agregarMedico(event){
+            event.preventDefault();
+            const datosMedico = {
+                id_medico: document.getElementById("m_id").value,
+                nombre_medico: document.getElementById("m_nombre").value,
+                especialidad: document.getElementById("m_especialidad").value,
+                num_colegiado: document.getElementById("m_colegiado").value,
+                turno: document.getElementById("m_turno").value,
+                nacimiento: document.getElementById("m_nacimiento").value,
+                horario: document.getElementById("m_horario").value,
+                RFC: document.getElementById("m_rfc").value,
+                correo: document.getElementById("m_correo").value,
+                direccion: document.getElementById("m_direccion").value
+            };
+            try {
+                const respuesta = await fetch('/medicos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosMedico)
+                });
+                const resultado = await respuesta.json();
+                if (respuesta.ok){
+                    alert("¡Perfecto!, medico guardado correctamente");
+                    document.getElementById("formMedicos").reset(); 
+                    cargarMedicos();
+                } else {
+                    alert("Error al guardar en el servidor: " + resultado.error);
+                }
+            } catch (error) {
+                console.error("Error en la peticion:", error);
+                alert("No se pudo conectar con el servidor backend.");
+            }
+        }
+
+        function activarEdicion(id) {
+            const medico = listaMedicosGlobal.find(m => m._id === id);
+            const fila = document.getElementById(`fila-${id}`);
+            if (!medico) return;
+            fila.innerHTML = `
+                <td><input type="text" class="input-edicion" id="edit-id-${id}" value="${oV(medico, 'id_medico', 'm_id')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-nombre-${id}" value="${oV(medico, 'nombre_medico', 'm_nombre')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-especialidad-${id}" value="${oV(medico, 'especialidad', 'm_especialidad')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-colegiado-${id}" value="${oV(medico, 'num_colegiado', 'm_colegiado')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-turno-${id}" value="${oV(medico, 'turno', 'm_turno')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-nacimiento-${id}" value="${oV(medico, 'nacimiento', 'm_nacimiento')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-horario-${id}" value="${oV(medico, 'horario', 'm_horario')}"></td>
+                <td><input type="email" class="input-edicion" id="edit-correo-${id}" value="${oV(medico, 'correo', 'm_correo')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-rfc-${id}" value="${oV(medico, 'RFC', 'm_rfc')}"></td>
+                <td><input type="text" class="input-edicion" id="edit-direccion-${id}" value="${oV(medico, 'direccion', 'm_direccion')}"></td>
+                <td>
+                    <button class="btn-guardar" onclick="guardarCambiosMedico('${id}')">Guardar</button>
+                    <button class="btn-eliminar" onclick="cargarMedicos()">Cancelar</button>
+                </td>
+            `;
+        }
+
+        async function guardarCambiosMedico(id) {
+            const datosActualizados = {
+                id_medico: document.getElementById(`edit-id-${id}`).value,
+                nombre_medico: document.getElementById(`edit-nombre-${id}`).value,
+                especialidad: document.getElementById(`edit-especialidad-${id}`).value,
+                num_colegiado: document.getElementById(`edit-colegiado-${id}`).value,
+                turno: document.getElementById(`edit-turno-${id}`).value,
+                nacimiento: document.getElementById(`edit-nacimiento-${id}`).value,
+                horario: document.getElementById(`edit-horario-${id}`).value,
+                correo: document.getElementById(`edit-correo-${id}`).value,
+                RFC: document.getElementById(`edit-rfc-${id}`).value,
+                direccion: document.getElementById(`edit-direccion-${id}`).value
+            };
+            try {
+                const respuesta = await fetch(`/medicos/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datosActualizados)
+                });
+                if (respuesta.ok) {
+                    alert("Medico actualizado correctamente");
+                    cargarMedicos(); 
+                } else {
+                    alert("Error al actualizar");
+                }
+            } catch (error) {
+                console.error("Error al actualizar el medico:", error);
+            }
+        }
+
+        async function eliminarMedico(id) {
+            if (confirm("¿Esta seguro de que desea eliminar este medico definitivamente?")) {
+                try {
+                    const respuesta = await fetch(`/medicos/${id}`, { method: 'DELETE' });
+                    if (respuesta.ok) {
+                        alert("Medico eliminado correctamente");
+                        cargarMedicos(); 
+                    }
+                } catch (error) {
+                    console.error("Error al eliminar medico:", error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
